@@ -34,12 +34,13 @@ export default function Fiche() {
   return (
     <>
       <div>
-        <h2>
-          {pizzas?.nom} (n°{id})<button onClick={hDeleteLog}>X</button>
-        </h2>
         <p>
           {pizzas?.nom} : {pizzas?.ingredients}
         </p>
+        <img src={pizzas?.image} alt="" />
+        <h2>
+          {pizzas?.nom} (n°{id})<button onClick={hDeleteLog}>X</button>
+        </h2>
       </div>
     </>
   );
