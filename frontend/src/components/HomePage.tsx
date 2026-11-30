@@ -1,13 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
-
-type Pizza = {
-  id: number;
-  nom: string;
-  image: string;
-  description: string;
-  ingredients: string;
-};
+import type { Pizza } from "../types/Pizza";
 
 export default function HomePage() {
   const [pizzas, setPizzas] = useState<Pizza[]>([]);
@@ -28,8 +21,9 @@ export default function HomePage() {
           <div key={Pizza.id}>
             <Link to={`/pizzas/${Pizza.id}`}>
               <p>
-                {Pizza.nom} : {Pizza.ingredients}
+                {Pizza.id} : {Pizza.nom} : {Pizza.ingredients}
               </p>
+              <img src={Pizza.image} alt="" />
             </Link>
           </div>
         );

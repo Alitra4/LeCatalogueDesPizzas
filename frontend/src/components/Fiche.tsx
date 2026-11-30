@@ -1,18 +1,12 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router";
-
-type Pizza = {
-  id: number;
-  nom: string;
-  image: string;
-  description: string;
-  ingredients: string;
-};
+import { useNavigate, useParams } from "react-router";
+import type { Pizza } from "../types/Pizza";
+import { toast } from "react-toastify";
 
 export default function Fiche() {
   const { id } = useParams();
-
-  const [pizzas, setPizzas] = useState<Pizza>();
+  const navigate = useNavigate();
+  const [pizzas, setPizzas] = useState<Pizza | null>(null);
 
   useEffect(() => {
     async function fetchData() {
@@ -23,9 +17,26 @@ export default function Fiche() {
     fetchData();
   }, [id]);
 
+  const hDeleteLog = async () => {
+    if (confirm("Etes vous sur de vouloir supprimer cet article ?")) {
+      await fetch(`http://localhost:3000/logs/${id}`, {
+        method: "DELETE",
+      });
+      navigate("/");
+      toast("Article supprimé avec succès !");
+    }
+  };
+
+  if (pizzas === null) {
+    return <p>Waiting for Pizza n°{id}...</p>;
+  }
+
   return (
     <>
       <div>
+        <h2>
+          {pizzas?.nom} (n°{id})<button onClick={hDeleteLog}>X</button>
+        </h2>
         <p>
           {pizzas?.nom} : {pizzas?.ingredients}
         </p>
