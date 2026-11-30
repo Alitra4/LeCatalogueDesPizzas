@@ -33,3 +33,5 @@ De même, il s'agit de lier le backend au frontend afin d'envoyé, d'afficher pu
 Pour cette étape, il faut créer une route entre App.tsx et les differents composants, puis de lier (avec un get.app) un Link de la HomePage à une tulpe spécifique du backend (ici, aucune difficultés rencontrées, hormis d'éternels erreurs de syntaxe, de ponctuation et autres parenthèses...)
 
 # Etape 8 : Supprimer des éléments de la base de données
+
+Cette étape va faire en sorte qu'un bouton s'ajoute à chaque fiche de chaque pizza afin de permettre de supprimer cet élément de la base de données directement depuis le site (ici, aucune difficultées rencontrées)
