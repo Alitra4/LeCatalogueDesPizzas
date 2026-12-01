@@ -30,8 +30,10 @@ app.get("/pizzas/:id", async (req, res) => {
 });
 
 app.delete("/pizzas/:id", async (req, res) => {
-  await db.query("DELETE FROM log WHERE id=$1", [Number(req.params.id)]);
-  res.status(204).end;
+  const { rows } = await db.query("DELETE FROM pizzas WHERE id=$1", [
+    Number(req.params.id),
+  ]);
+  res.json(rows[0]);
 });
 
 app.listen(PORT, () => {
