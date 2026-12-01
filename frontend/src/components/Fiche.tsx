@@ -19,7 +19,7 @@ export default function Fiche() {
 
   const hDeleteLog = async () => {
     if (confirm("Etes vous sur de vouloir supprimer cet article ?")) {
-      await fetch(`http://localhost:3715/logs/${id}`, {
+      await fetch(`http://localhost:3715/pizzas/${id}`, {
         method: "DELETE",
       });
       navigate("/");
