@@ -22,12 +22,12 @@ export default function EditLogPage() {
     const formData = new FormData(evt.target);
     const data = Object.fromEntries(formData);
 
-    await fetch(`http://localhost:3175/pizzas/${id}`, {
+    await fetch(`http://localhost:3715/pizzas/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
-    navigate(`/${id}`);
+    navigate(`/pizzas/${id}`);
     toast("Article modifié avec succès !");
   };
 
