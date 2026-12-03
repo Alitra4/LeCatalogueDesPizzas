@@ -10,7 +10,7 @@ export default function EditLogPage() {
 
   useEffect(() => {
     async function fetchData() {
-      const rawData = await fetch(`http://localhost:3715/logs/${id}`);
+      const rawData = await fetch(`http://localhost:3715/pizzas/${id}`);
       const cookedData = (await rawData.json()) as Pizza;
       setPizzas(cookedData);
     }
