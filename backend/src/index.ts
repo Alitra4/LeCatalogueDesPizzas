@@ -1,4 +1,4 @@
-import express from "express";
+import express, { json } from "express";
 import { config } from "dotenv";
 import cors from "cors";
 import { Pool } from "pg";
