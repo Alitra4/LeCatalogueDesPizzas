@@ -10,7 +10,7 @@ export default function EditLogPage() {
 
   useEffect(() => {
     async function fetchData() {
-      const rawData = await fetch(`http://localhost:3000/logs/${id}`);
+      const rawData = await fetch(`http://localhost:3715/logs/${id}`);
       const cookedData = (await rawData.json()) as Pizza;
       setPizzas(cookedData);
     }
@@ -42,12 +42,26 @@ export default function EditLogPage() {
       </h1>
       <form onSubmit={hSubmit}>
         <label>
-          Titre
-          <input type="text" name="title" defaultValue={pizzas.nom} />
+          Nom
+          <input type="text" name="name" defaultValue={pizzas.nom} />
         </label>
         <label>
-          Contenu
-          <textarea name="content" defaultValue={pizzas.description}></textarea>
+          Image
+          <textarea name="image" defaultValue={pizzas.image}></textarea>
+        </label>
+        <label>
+          Description
+          <textarea
+            name="description"
+            defaultValue={pizzas.description}
+          ></textarea>
+          <label>
+            Ingredients
+            <textarea
+              name="ingredients"
+              defaultValue={pizzas.ingredients}
+            ></textarea>
+          </label>
         </label>
         <button type="submit">Enregistrer</button>
       </form>
