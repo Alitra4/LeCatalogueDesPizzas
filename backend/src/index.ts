@@ -36,21 +36,26 @@ app.delete("/pizzas/:id", async (req, res) => {
   res.json(rows[0]);
 });
 
-app.post("/logs", async (req, res) => {
+app.post("/pizzas", async (req, res) => {
   const { rows } = await db.query(
-    `INSERT INTO log (title, date, content) VALUES ($1, now(), $2)`,
-    [req.body.title, req.body.content],
+    `INSERT INTO pizzas (nom, image, description, ingredients, categorie_id) VALUES ($1, $2, $3, $4, $5, $6)`,
+    [
+      req.body.nom,
+      req.body.image,
+      req.body.description,
+      req.body.ingredients,
+      req.body.categorie_id,
+    ],
   );
-
   res.json(rows);
 });
 
-app.put("/logs/:id", async (req, res) => {
+app.put("/pizzas/:id", async (req, res) => {
   const { id } = req.params;
-  const { title, content } = req.body;
+  const { nom, image, description, ingredients, categorie_id } = req.body;
   const { rows } = await db.query(
-    `UPDATE log SET title=$1, content=$2 WHERE id=$3`,
-    [title, content, id],
+    `UPDATE pizzas SET nom=$1, image=$2, description=$3, ingredients=$4, categorie_id=$5 WHERE id=$6`,
+    [nom, image, description, ingredients, categorie_id, id],
   );
   res.json(rows[0]);
 });
