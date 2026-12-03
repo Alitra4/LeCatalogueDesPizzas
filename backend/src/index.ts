@@ -16,6 +16,7 @@ const db = new Pool({
 
 const app = express();
 app.use(cors());
+app.use(json());
 
 app.get("/pizzas", async (_req, res) => {
   const { rows } = await db.query("select * from pizzas");
@@ -38,7 +39,7 @@ app.delete("/pizzas/:id", async (req, res) => {
 
 app.post("/pizzas", async (req, res) => {
   const { rows } = await db.query(
-    `INSERT INTO pizzas (nom, image, description, ingredients, categorie_id) VALUES ($1, $2, $3, $4, $5, $6)`,
+    `INSERT INTO pizzas (nom, image, description, ingredients, categorie_id) VALUES ($1, $2, $3, $4, $5)`,
     [
       req.body.nom,
       req.body.image,
