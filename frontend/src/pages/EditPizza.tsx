@@ -28,7 +28,7 @@ export default function EditLogPage() {
       body: JSON.stringify(data),
     });
     navigate(`/pizzas/${id}`);
-    toast("Article modifié avec succès !");
+    toast("Pizza modifié avec succès !");
   };
 
   if (pizzas === null) {
@@ -65,10 +65,11 @@ export default function EditLogPage() {
         </label>
         <label>
           Numéro de Catégorie
-          <textarea
+          <input
+            type="number"
             name="categorie_id"
             defaultValue={pizzas.categorie_id}
-          ></textarea>
+          ></input>
         </label>
         <button type="submit">Enregistrer</button>
       </form>
