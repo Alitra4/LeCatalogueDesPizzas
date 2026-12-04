@@ -21,7 +21,7 @@ export default function HomePage() {
           <div key={Pizza.id}>
             <Link to={`/pizzas/${Pizza.id}`}>
               <p>
-                {Pizza.id} : {Pizza.nom} : {Pizza.ingredients}
+                {Pizza.nom} : {Pizza.ingredients}
               </p>
               <img src={Pizza.image} alt="" />
             </Link>
