@@ -43,29 +43,32 @@ export default function EditLogPage() {
       <form onSubmit={hSubmit}>
         <label>
           Nom
-          <input type="text" name="Nom" defaultValue={pizzas.nom} />
+          <input type="text" name="nom" defaultValue={pizzas.nom} />
         </label>
         <label>
           Image
-          <textarea name="Image" defaultValue={pizzas.image}></textarea>
+          <textarea name="image" defaultValue={pizzas.image}></textarea>
         </label>
         <label>
           Description
           <textarea
-            name="Description"
+            name="description"
             defaultValue={pizzas.description}
           ></textarea>
         </label>
         <label>
           Ingredients
           <textarea
-            name="Ingredients"
+            name="ingredients"
             defaultValue={pizzas.ingredients}
           ></textarea>
         </label>
         <label>
           Numéro de Catégorie
-          <textarea name="categorie_id"></textarea>
+          <textarea
+            name="categorie_id"
+            defaultValue={pizzas.categorie_id}
+          ></textarea>
         </label>
         <button type="submit">Enregistrer</button>
       </form>

@@ -19,7 +19,7 @@ export default function CreateLogPage() {
       <form onSubmit={hSubmit}>
         <label>
           Nom
-          <input type="text" name="name" />
+          <input type="text" name="nom" />
         </label>
         <label>
           Image
