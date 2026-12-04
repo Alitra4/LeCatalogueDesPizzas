@@ -18,12 +18,24 @@ export default function CreateLogPage() {
       <h1>Créer un nouveau Log</h1>
       <form onSubmit={hSubmit}>
         <label>
-          Titre
-          <input type="text" name="title" />
+          Nom
+          <input type="text" name="name" />
         </label>
         <label>
-          Contenu
-          <textarea name="content"></textarea>
+          Image
+          <textarea name="image"></textarea>
+        </label>
+        <label>
+          Description
+          <textarea name="description"></textarea>
+        </label>
+        <label>
+          Ingredients
+          <textarea name="ingredients"></textarea>
+        </label>
+        <label>
+          Numéro de Catégorie
+          <textarea name="categorie_id"></textarea>
         </label>
         <button type="submit">Enregistrer</button>
       </form>

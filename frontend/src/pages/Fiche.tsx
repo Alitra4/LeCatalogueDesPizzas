@@ -40,7 +40,7 @@ export default function Fiche() {
         <img src={pizzas?.image} alt="" />
         <h2>
           {pizzas?.nom} (n°{id})<button onClick={hDeleteLog}>X</button>
-          <Link to={`/EditPizza/${id}`}>📝</Link>
+          <Link to={`/editpizza/${id}`}>📝</Link>
         </h2>
       </div>
     </>
