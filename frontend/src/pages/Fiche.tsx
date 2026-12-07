@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import type { Pizza } from "../types/Pizza";
 import { toast } from "react-toastify";
 
@@ -40,6 +40,7 @@ export default function Fiche() {
         <img src={pizzas?.image} alt="" />
         <h2>
           {pizzas?.nom} (n°{id})<button onClick={hDeleteLog}>X</button>
+          <Link to={`/editpizza/${id}`}>📝</Link>
         </h2>
       </div>
     </>

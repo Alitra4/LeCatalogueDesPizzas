@@ -4,4 +4,5 @@ export type Pizza = {
   image: string;
   description: string;
   ingredients: string;
+  categorie_id: number;
 };

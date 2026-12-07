@@ -1,7 +1,9 @@
 import { Routes, Route } from "react-router";
 import "./reset.css";
-import HomePage from "./components/HomePage";
-import Fiche from "./components/Fiche";
+import HomePage from "./pages/HomePage";
+import Fiche from "./pages/Fiche";
+import EditPizza from "./pages/EditPizza";
+import CreatePizza from "./pages/CreatePizza";
 
 function App() {
   return (
@@ -9,6 +11,8 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/pizzas/:id" element={<Fiche />} />
+        <Route path="/editpizza/:id" element={<EditPizza />} />
+        <Route path="/createpizza" element={<CreatePizza />} />
       </Routes>
     </>
   );
